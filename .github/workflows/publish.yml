@@ -1,0 +1,51 @@
+name: Publish
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: mooncakes-publish
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      MOON_WORK: "off"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Install MoonBit
+        uses: moonbit-community/setup-moonbit@04293a8a813bfd4b6c2fce22701b52ae1050d100
+        with:
+          version: nightly
+
+      - name: Update dependencies
+        run: moon update
+
+      - name: Check
+        run: moon check --target all --deny-warn
+
+      - name: Run unit tests
+        run: |
+          moon test --target wasm
+          moon test --target wasm --release
+          moon test --target native
+
+      - name: Publish verified module
+        env:
+          MOONCAKES_TOKEN: ${{ secrets.MOONCAKES_MOONBIT_COMMUNITY_TOKEN }}
+        run: |
+          : "${MOONCAKES_TOKEN:?Missing MOONCAKES_MOONBIT_COMMUNITY_TOKEN}"
+          umask 077
+          mkdir -p "$HOME/.moon"
+          trap 'rm -f "$HOME/.moon/credentials.json"' EXIT
+          printf '%s' "$MOONCAKES_TOKEN" > "$HOME/.moon/credentials.json"
+          moon publish --dry-run
+          moon publish

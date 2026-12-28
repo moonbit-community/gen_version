@@ -11,9 +11,9 @@
 
 name = "moonbit-community/gen_version"
 
-version = "0.0.2"
+version = "0.0.3"
 
-readme = "README.mbt.md"
+readme = "README.md"
 
 repository = "https://github.com/moonbit-community/gen_version"
 
