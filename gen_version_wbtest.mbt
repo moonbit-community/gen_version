@@ -1,12 +1,14 @@
 ///|
-async test "generate_version creates and truncates the output file" {
+async test "generate_version reads the specified input and truncates the output" {
   let dir = @fs.tmpdir(prefix="gen_version_test")
-  defer @fs.rmdir(dir, recursive=true)
+  defer @fs.remove(dir, recursive=true)
+  let input = "\{dir}/custom.mod"
   let output = "\{dir}/version.mbt"
-  let expected = generate_version_source(@fs.read_file("moon.mod").text())
-  generate_version(output)
-  assert_eq(@fs.read_file(output).text(), expected)
-  @fs.write_file(output, expected + "stale trailing content")
-  generate_version(output)
-  assert_eq(@fs.read_file(output).text(), expected)
+  @fs.write_text(input, "version = \"1.2.3\"")
+  let expected = "const MODULE_VERSION = \"1.2.3\"\n"
+  generate_version(input, output)
+  assert_eq(@fs.read_text(output), expected)
+  @fs.write_text(output, expected + "stale trailing content")
+  generate_version(input, output)
+  assert_eq(@fs.read_text(output), expected)
 }

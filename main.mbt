@@ -1,11 +1,17 @@
 ///|
 /// Run from the module root:
-/// moon run . -- -o version.mbt
+/// moon run . -- -i moon.mod -o version.mbt
 async fn main {
   let command = @argparse.Command(
     "gen_version",
     about="Generate a MoonBit MODULE_VERSION constant from moon.mod.",
     options=[
+      OptionArg(
+        "input",
+        short='i',
+        required=true,
+        about="Path to the input module file.",
+      ),
       OptionArg(
         "output",
         short='o',
@@ -21,13 +27,19 @@ async fn main {
       return
     }
   }
+  let input = args.values["input"][0]
+  guard !input.is_empty() else {
+    eprintln("error: input file must not be empty\n\n" + command.render_help())
+    @sys.exit(2)
+    return
+  }
   let output = args.values["output"][0]
   guard !output.is_empty() else {
     eprintln("error: output file must not be empty\n\n" + command.render_help())
     @sys.exit(2)
     return
   }
-  generate_version(output) catch {
+  generate_version(input, output) catch {
     InvalidConfig(message) => {
       eprintln("error: " + message)
       @sys.exit(1)

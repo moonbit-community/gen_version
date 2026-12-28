@@ -13,7 +13,7 @@ test "read the version among comments and other module fields" {
     #|name = "example/module"
     #|version = "1.2.3-rc.1+build.42" // release candidate
     #|description = "A module"
-    #|import { "moonbitlang/async@0.22.4" }
+    #|import { "moonbitlang/moon_config@0.4.5" }
   inspect(
     generate_version_source(source),
     content="const MODULE_VERSION = \"1.2.3-rc.1+build.42\"\n",

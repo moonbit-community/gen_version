@@ -57,9 +57,17 @@ jobs:
 
       - name: Run CLI smoke tests
         run: |
+          printf '%s\n' 'version = "1.2.3"' > "$RUNNER_TEMP/custom.mod"
           for target in wasm native; do
             output="$RUNNER_TEMP/version-$target.mbt"
-            moon run --target "$target" . -- -o "$output"
+            status=0
+            moon run --target "$target" . -- -o "$output" || status=$?
+            test "$status" -eq 2
+            test ! -e "$output"
+            moon run --target "$target" . -- --input moon.mod -o "$output"
             test -s "$output"
+            custom="$RUNNER_TEMP/custom-$target.mbt"
+            moon run --target "$target" . -- -i "$RUNNER_TEMP/custom.mod" -o "$custom"
+            grep -Fx 'const MODULE_VERSION = "1.2.3"' "$custom"
           done
           diff -u "$RUNNER_TEMP/version-wasm.mbt" "$RUNNER_TEMP/version-native.mbt"
