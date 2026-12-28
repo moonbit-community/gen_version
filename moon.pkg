@@ -1,10 +1,13 @@
 import {
-  "moonbitlang/async",
-  "moonbitlang/async/fs",
   "moonbitlang/core/argparse",
+  "moonbitlang/core/async/fs",
   "moonbitlang/moon_config",
   "moonbitlang/x/sys",
 }
+
+import {
+  "moonbitlang/core/async",
+} for "wbtest"
 
 supported_targets = "wasm+native"
 

@@ -11,9 +11,9 @@
 
 name = "moonbit-community/gen_version"
 
-version = "0.0.2"
+version = "0.0.3"
 
-readme = "README.mbt.md"
+readme = "README.md"
 
 repository = "https://github.com/moonbit-community/gen_version"
 
@@ -26,7 +26,6 @@ preferred_target = "wasm"
 description = "Generate a MoonBit `MODULE_VERSION` constant from the version in `moon.mod`"
 
 import {
-  "moonbitlang/async@0.22.4",
   "moonbitlang/moon_config@0.4.5",
   "moonbitlang/x@0.5.5",
 }

@@ -1,7 +1,8 @@
 ///|
+#derive(Debug)
 priv suberror VersionError {
   InvalidConfig(String)
-} derive(Debug)
+}
 
 ///|
 fn generate_version_source(source : String) -> String raise VersionError {
