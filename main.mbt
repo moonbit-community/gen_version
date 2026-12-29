@@ -1,7 +1,7 @@
 ///|
 /// Run from the module root:
 /// moon run . -- -i moon.mod -o version.mbt
-async fn main {
+fn main {
   let command = @argparse.Command(
     "gen_version",
     about="Generate a MoonBit MODULE_VERSION constant from moon.mod.",
